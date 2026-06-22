@@ -1,0 +1,508 @@
+@font-face {
+    font-family: 'Bauhaus';
+    src: url('/assets/font/Bauhaus.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'OpenSauce';
+    src: url('/assets/font/OpenSauceOne-Regular.ttf') format('truetype');
+    font-weight: normal;
+}
+
+@font-face {
+    font-family: 'OpenSauce';
+    src: url('/assets/font/OpenSauceOne-Medium.ttf') format('truetype');
+    font-weight: 500;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+.login-container {
+    display: flex;
+    height: 100vh;
+    position: relative;
+    justify-content: flex-start;
+    align-items: center;
+    flex-direction: column;
+}
+
+.login-image {
+    display: none;
+    position: absolute;
+    z-index: -1;
+    align-items: center;
+}
+
+.login-content {
+    width: 340px;
+    min-height: 500px;
+    position: relative;
+    display: flex;
+    padding: 29px;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+@media (min-width: 630px) {
+    .login-container {
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        height: 100vh;
+        position: relative;
+        padding: 0;
+    }
+    
+    .login-image {
+        display: block;
+        position: absolute;
+        z-index: -1;
+        transform: translate(0, 120px);
+        width: 500px;
+        height: auto;
+    }
+    
+    .login-content {
+        margin: 0;
+        position: relative;
+        z-index: 1;
+    }
+}
+
+.login-logo {
+    font-family: 'Bauhaus', sans-serif;
+    font-weight: 300;
+    font-size: 2rem;
+    color: #00AA5B;
+    background-color: #ffffff;
+    text-decoration: none;
+    padding-top: 23px;
+    margin-bottom: 2.3rem;
+    display: block;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.login-header {
+    display: flex;
+    margin-top: 2rem;
+    margin-bottom: 2.1rem;
+    text-align: center;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+.login-header a {
+    font-size: 0.78rem;
+    color: #00AA5B;
+    text-decoration: none;
+}
+
+.login-title {
+    font-family: 'OpenSauce', sans-serif;
+    font-size: 1rem;
+    font-weight: 900;
+    color: #212121;
+    margin: 0;
+}
+
+.forgot-password {
+    display: block;
+    text-align: right;
+    color: #00AA5B;
+    text-decoration: none;
+    margin: 1rem 0rem;
+    font-family: 'OpenSauce', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.04rem;
+}
+
+/* Email Display (di step password) */
+.email-display {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    background-color: #F5F6F7;
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.email-info {
+    flex: 1;
+}
+
+.email-label {
+    font-family: 'OpenSauce', sans-serif;
+    font-size: 0.75rem;
+    color: #6C6C6C;
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+.email-value {
+    font-family: 'OpenSauce', sans-serif;
+    font-size: 0.875rem;
+    color: #212121;
+    font-weight: 500;
+}
+
+.btn-edit-email {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.25rem;
+    color: #6C6C6C;
+    transition: color 0.2s;
+    display: flex;
+    align-items: center;
+}
+
+.btn-edit-email:hover {
+    color: #00AA5B;
+}
+
+.btn-edit-email svg {
+    width: 18px;
+    height: 18px;
+}
+
+
+.login-form {
+    width: 100%;
+}
+
+.form-group {
+    position: relative;
+    margin-bottom: 0.5rem;
+}
+
+.form-label {
+    position: absolute;
+    left: 0.38rem;
+    top: 0.75rem;
+    font-family: 'OpenSauce', sans-serif;
+    font-size: 0.8rem;
+    color: #B0B0B0;
+    background-color: white;
+    padding: 0 0.25rem;
+    transition: all 0.2s ease;
+    pointer-events: none;
+}
+
+.form-control:focus + .form-label,
+.form-control:not(:placeholder-shown) + .form-label {
+    top: -0.5rem;
+    left: 0.38rem;
+    font-size: 0.7rem;
+    color: #00AA5B;
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid #E5E7E9;
+    border-radius: 0.5rem;
+    font-family: 'OpenSauce', sans-serif;
+    font-size: 0.875rem;
+    transition: border-color 0.2s;
+}
+
+/* Password input dengan icon */
+.password-group {
+    position: relative;
+}
+
+.password-group .form-control {
+    padding-right: 2.5rem;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 0.75rem;
+    top: 0.53rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: opacity 0.2s;
+}
+
+.toggle-password:hover {
+    opacity: 0.7;
+}
+
+.eye-icon {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+.form-control::placeholder {
+    color: #B0B0B0;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #00AA5B;
+}
+
+.form-example p{
+    font-family: 'OpenSauce', sans-serif;
+    font-size: 0.68rem;
+    margin-top: 0.15rem;
+    margin-left: 0.3rem;
+    margin-bottom: 0px;
+    color: #6d7588
+}
+
+.form-text {
+    font-size: 0.75rem;
+    color: #6C6C6C;
+    margin-top: 0.25rem;
+}
+
+.form-control.error {
+    border-color: #EE3425;
+}
+
+.form-control.error:focus + .form-label {
+    color: #EE3425;
+}
+
+.error-message {
+    font-size: 0.75rem;
+    color: #EE3425;
+    margin-top: 0.5rem;
+    margin-left: 0.3rem;
+    font-family: 'OpenSauce', sans-serif;
+    font-weight: 500;
+    display: block;
+}
+
+.help p{
+    position: relative;
+    text-align: right;
+    color: #00AA5B;
+    margin: 1rem 0rem;
+    font-family: 'OpenSauce', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.04rem;
+}
+
+.btn-login {
+    width: 100%;
+    padding: 0.75rem;
+    background-color: #00AA5B;
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    font-family: 'OpenSauce', sans-serif;
+    font-weight: 500;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-login:hover {
+    background-color: #009750;
+}
+
+.auth-separator {
+    display: flex;
+    text-align: center;
+    justify-content: center;
+    position: relative;
+    width: 100%;
+    margin: 1rem 0;
+}
+
+.auth-separator::before,
+.auth-separator::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: calc(50% - 4rem);
+    height: 1px;
+    background-color: #E5E7E9;
+}
+
+.auth-separator::before {
+    left: 0;
+}
+
+.auth-separator::after {
+    right: 0;
+}
+
+.auth-separator-text {
+    background-color: white;
+    padding: 0 1rem;
+    color: #6C6C6C;
+    font-size: 0.7rem;
+}
+
+.auth-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    width: 100%;
+}
+
+.auth-options span{
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.01rem;
+    color: #627588;
+}
+
+.auth-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    border: 1px solid #E5E7E9;
+    border-radius: 0.5rem;
+    background-color: white;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    font-family: 'OpenSauce', sans-serif;
+}
+
+.auth-button:hover {
+    background-color: #F5F6F7;
+}
+
+.auth-button img {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.login-footer {
+    position: relative;
+    left: 0;
+    top: 100px;
+    right: 0;
+    padding-bottom: 2rem;
+    text-align: center;
+    font-size: 0.75rem;
+    color: #6C6C6C;
+    background: transparent;
+    z-index: 10;
+}
+
+.login-footer p {
+    margin: 0;
+}
+
+/* Modal Overlay */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 0.75rem;
+    padding: 23px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    animation: modalSlideIn 0.3s ease-out;
+}
+
+@keyframes modalSlideIn {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-title {
+    font-family: 'OpenSauce', sans-serif;
+    font-size: 1rem;
+    align-self: center;
+    text-align: center;
+    font-weight: 600;
+    color: #212121;
+    margin: 0 0 9px 0;
+}
+
+.modal-message {
+    font-family: 'OpenSauce', sans-serif;
+    text-align: center;
+    font-size: 0.72rem;
+    color: #6d7588;
+    margin: 0 0 1.1rem 0;
+    line-height: 1.5;
+}
+
+.modal-message strong {
+    color: #212121;
+    font-weight: 300;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: flex-end;
+}
+
+.modal-btn {
+    padding: 0.625rem 1.5rem;
+    border: none;
+    border-radius: 0.5rem;
+    font-family: 'OpenSauce', sans-serif;
+    font-size: 0.73rem;
+    font-weight: 600;
+    letter-spacing: 0.02rem;
+    cursor: pointer;
+    width: 100%;
+    transition: all 0.2s;
+}
+
+.modal-btn-secondary {
+    background-color: #ffffff;
+    color: #00AA5B;
+}
+
+.modal-btn-secondary:hover {
+    background-color: #E5E7E9;
+}
+
+.modal-btn-primary {
+    background-color: #00AA5B;
+    color: white;
+}
+
+.modal-btn-primary:hover {
+    background-color: #009750;
+}

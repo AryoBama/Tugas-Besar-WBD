@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍞 Toast Component Test</title>
+    
+    <!-- Load Toast CSS -->
+    <link rel="stylesheet" href="assets/css/components/toast.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #00AA5B;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .subtitle strong {
+            color: #00AA5B;
+        }
+
+        .section {
+            margin-bottom: 35px;
+        }
+
+        h2 {
+            font-size: 20px;
+            color: #444;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+            font-weight: 600;
+        }
+
+        .button-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+        }
+
+        button {
+            padding: 14px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            color: white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        button:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #00AA5B 0%, #009750 100%);
+        }
+
+        .btn-error {
+            background: linear-gradient(135deg, #EE3425 0%, #CC2B1F 100%);
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #FFA500 0%, #FF9500 100%);
+        }
+
+        .btn-info {
+            background: linear-gradient(135deg, #0066CC 0%, #0052A3 100%);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);
+        }
+
+        .debug-console {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            color: #0f0;
+            max-height: 250px;
+            overflow-y: auto;
+            border: 2px solid #333;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        .debug-console::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .debug-console::-webkit-scrollbar-track {
+            background: #2d2d2d;
+        }
+
+        .debug-console::-webkit-scrollbar-thumb {
+            background: #555;
+            border-radius: 4px;
+        }
+
+        .log-line {
+            margin: 6px 0;
+            line-height: 1.4;
+        }
+
+        .log-success { color: #00ff88; }
+        .log-error { color: #ff4444; }
+        .log-info { color: #44ddff; }
+        .log-warning { color: #ffbb00; }
+
+        .file-info {
+            background: #f8f9fa;
+            border-left: 4px solid #0066CC;
+            padding: 15px;
+            margin-bottom: 30px;
+            border-radius: 4px;
+        }
+
+        .file-info h3 {
+            font-size: 16px;
+            color: #0066CC;
+            margin-bottom: 10px;
+        }
+
+        .file-info code {
+            background: #e9ecef;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 13px;
+            color: #d63384;
+        }
+
+        .file-info ul {
+            margin: 10px 0 0 20px;
+        }
+
+        .file-info li {
+            margin: 5px 0;
+            color: #495057;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>
+            🍞 Toast Notification Test
+            <span class="badge">REUSABLE</span>
+        </h1>
+        
+        <p class="subtitle">
+            Klik tombol di bawah untuk test toast notifications.<br>
+            <strong>Toast akan muncul di pojok kanan atas layar</strong> dengan animasi slide-in.
+        </p>
+
+        <div class="file-info">
+            <h3>📁 File yang Digunakan:</h3>
+            <ul>
+                <li><code>assets/css/components/toast.css</code> - Styling toast</li>
+                <li><code>assets/js/components/toast.js</code> - Toast functionality</li>
+                <li><code>toast-test.html</code> - File test ini (pure HTML)</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>✨ Basic Toasts</h2>
+            <div class="button-grid">
+                <button class="btn-success" onclick="testSuccess()">✓ Success</button>
+                <button class="btn-error" onclick="testError()">✕ Error</button>
+                <button class="btn-warning" onclick="testWarning()">⚠ Warning</button>
+                <button class="btn-info" onclick="testInfo()">ⓘ Info</button>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🚀 Advanced Tests</h2>
+            <div class="button-grid">
+                <button class="btn-success" onclick="testNoMessage()">No Message</button>
+                <button class="btn-info" onclick="testLongDuration()">Long Duration</button>
+                <button class="btn-warning" onclick="testPersistent()">Persistent</button>
+                <button class="btn-secondary" onclick="testMultiple()">Show 3</button>
+                <button class="btn-secondary" onclick="Toast.removeAll()">Clear All</button>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>📊 Debug Console</h2>
+            <div class="debug-console" id="console">
+                <div class="log-line log-info">[System] Initializing...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load Toast JS -->
+    <script src="assets/js/components/toast.js"></script>
+
+    <!-- Test Scripts -->
+    <script>
+        const consoleEl = document.getElementById('console');
+
+        function log(message, type = 'info') {
+            const line = document.createElement('div');
+            line.className = 'log-line log-' + type;
+            const time = new Date().toLocaleTimeString('id-ID');
+            line.textContent = '[' + time + '] ' + message;
+            consoleEl.appendChild(line);
+            consoleEl.scrollTop = consoleEl.scrollHeight;
+        }
+
+        // Check if Toast loaded
+        window.addEventListener('DOMContentLoaded', function() {
+            log('Checking Toast library...', 'info');
+            
+            if (typeof Toast !== 'undefined') {
+                log('✓ Toast.js loaded successfully!', 'success');
+                log('✓ Toast.success() available', 'success');
+                log('✓ Toast.error() available', 'success');
+                log('✓ Toast.warning() available', 'success');
+                log('✓ Toast.info() available', 'success');
+                log('Ready! Click buttons above ↑', 'info');
+            } else {
+                log('✗ ERROR: Toast not found!', 'error');
+                log('Check if toast.js path is correct', 'warning');
+            }
+        });
+
+        // Test Functions
+        function testSuccess() {
+            log('→ Toast.success()', 'info');
+            Toast.success('Berhasil!', 'Operasi berhasil dilakukan');
+        }
+
+        function testError() {
+            log('→ Toast.error()', 'info');
+            Toast.error('Error!', 'Terjadi kesalahan');
+        }
+
+        function testWarning() {
+            log('→ Toast.warning()', 'info');
+            Toast.warning('Peringatan!', 'Harap berhati-hati');
+        }
+
+        function testInfo() {
+            log('→ Toast.info()', 'info');
+            Toast.info('Informasi', 'Ini adalah informasi penting');
+        }
+
+        function testNoMessage() {
+            log('→ Toast without message', 'info');
+            Toast.success('Success tanpa pesan!');
+        }
+
+        function testLongDuration() {
+            log('→ Toast 8 detik', 'info');
+            Toast.info('Durasi Panjang', 'Akan tampil 8 detik', 8000);
+        }
+
+        function testPersistent() {
+            log('→ Persistent toast', 'info');
+            Toast.persistent('warning', 'Persistent!', 'Klik X untuk tutup');
+        }
+
+        function testMultiple() {
+            log('→ 3 toasts sekaligus', 'info');
+            Toast.success('Toast 1');
+            setTimeout(() => Toast.warning('Toast 2'), 300);
+            setTimeout(() => Toast.info('Toast 3'), 600);
+        }
+    </script>
+</body>
+</html>

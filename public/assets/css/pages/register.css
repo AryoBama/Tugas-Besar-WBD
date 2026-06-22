@@ -1,0 +1,876 @@
+@font-face {
+    font-family: 'Bauhaus';
+    src: url('/assets/font/Bauhaus.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'OpenSauce';
+    src: url('/assets/font/OpenSauceOne-Regular.ttf') format('truetype');
+    font-weight: normal;
+}
+
+@font-face {
+    font-family: 'OpenSauce';
+    src: url('/assets/font/OpenSauceOne-Medium.ttf') format('truetype');
+    font-weight: 500;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    background-color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Logo di tengah atas */
+.register-logo {
+    position: relative;
+    display: block;
+    text-align: center;
+    font-family: 'Bauhaus', sans-serif;
+    font-weight: 300;
+    font-size: 2rem;
+    color: #00AA5B;
+    text-decoration: none;
+    padding: 1rem 0;
+    padding-bottom: 0;
+    z-index: 100;
+}
+
+/* Register Container - Wrapper dengan padding dinamis */
+.register-container {
+    display: flex;
+    margin: 0;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    padding-top: 2rem;
+    gap: 6rem;
+    align-items: flex-start;
+    justify-content: center;
+    flex: 1;
+}
+
+/* Left Side - Ilustrasi (Fixed width) */
+.register-left {
+    width: 369px;
+    height: 430px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem 0;
+}
+
+
+.register-illustration {
+    width: 360px;
+    height: auto;
+}
+
+.register-illustration img {
+    width: 100%;
+    height: auto;
+}
+
+.register-tagline {
+    text-align: center;
+    margin-top: 1.5rem;
+}
+
+.register-tagline h2 {
+    font-family: 'OpenSauce', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #212121;
+    margin: 0 0 0.5rem 0;
+}
+
+.register-tagline p {
+    font-family: 'OpenSauce', sans-serif;
+    font-size: 0.75rem;
+    color: #6C6C6C;
+    margin: 0;
+}
+
+/* Right Side - Form (Fixed width dengan box shadow) */
+.register-right {
+    width: 400px;
+    min-width: 400px;
+    min-height: 436px;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 30px 32px;
+    border-radius: 5px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+    transition: width 0.3s ease, min-width 0.3s ease;
+}
+
+/* Expand box when in full registration step */
+.register-right.expanded {
+    width: 750px;
+    min-width: 750px;
+}
+
+.register-header {
+    margin-bottom: 1.2rem;
+    width: 100%;
+}
+
+.step-full .register-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.step-full .register-title {
+    text-align: left;
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+@media (max-width: 1220px) {
+    .register-left {
+        display: none;
+    }
+    
+
+}
+.register-title {
+    font-family: 'OpenSauce', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-align: center;
+    color: #212121;
+    margin: 0 0 0.1rem 0;
+}
+
+.register-subtitle {
+    font-family: 'OpenSauce', sans-serif;
+    font-size: 0.800rem;
+    color: #6C6C6C;
+    margin: 0;
+    text-align: center;
+}
+
+.register-subtitle a {
+    color: #00AA5B;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+
+/* Form Styles */
+.register-form {
+    width: 100%;
+}
+
+.register-form-full {
+    width: 100%;
+}
+
+/* Step Full memanfaatkan padding yang ada */
+.step-full {
+    width: 100%;
+}
+
+/* Form group untuk step email */
+.form-group-email {
+    position: relative;
+    margin-bottom: 0.5rem;
+}
+
+/* Form group untuk step full */
+.form-group-full {
+    position: relative;
+    margin-bottom: 0.7rem;
+}
+
+/* Add extra margin when character counter is present */
+.form-group-full:has(.char-count) {
+    margin-bottom: 2rem;
+}
+
+/* Character counter */
+.char-count {
+    position: absolute;
+    right: 0.75rem;
+    bottom: -1.5rem;
+    font-family: 'OpenSauce', sans-serif;
+    font-size: 0.75rem;
+    color: #666;
+    transition: color 0.2s ease;
+    z-index: 10;
+}
+
+.char-count .char-current {
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.form-label {
+    position: absolute;
+    left: 0.75rem;
+    top: 0.75rem;
+    font-family: 'OpenSauce', sans-serif;
+    font-size: 0.875rem;
+    color: #B0B0B0;
+    background-color: white;
+    padding: 0 0.25rem;
+    transition: all 0.2s ease;
+    pointer-events: none;
+}
+
+
+.form-control:focus + .form-label,
+.form-control:not(:placeholder-shown) + .form-label {
+    top: -0.5rem;
+    left: 0.75rem;
+    font-size: 0.75rem;
+    color: #00AA5B;
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.875rem 1rem;
+    border: 1px solid #E5E7E9;
+    border-radius: 0.5rem;
+    font-family: 'OpenSauce', sans-serif;
+    font-size: 0.875rem;
+    transition: border-color 0.2s;
+    box-sizing: border-box;
+}
+
+.form-control::placeholder {
+    color: transparent;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #00AA5B;
+}
+
+.form-label.display-step {
+    color:#EE3425;
+}
+
+.form-label.display-step {
+    color:#EE3425;
+}
+
+.form-control.error {
+    border-color: #EE3425;
+}
+
+.form-control.error:focus + .form-label {
+    color: #EE3425;
+}
+
+.error-message {
+    font-family: 'OpenSauce', sans-serif;
+    font-size: 0.68rem;
+    color: #EE3425;
+    margin-top: 0.17rem;
+    margin-left: 0.3rem;
+    font-family: 'OpenSauce', sans-serif;
+    font-weight: 500;
+    display: block;
+}
+
+.form-example {
+    margin-bottom: 1.5rem;
+}
+
+.form-example p {
+    font-size: 0.68rem;
+    margin: 0;
+    margin-left: 0.7rem;
+    color: #6C6C6C;
+    transition: color 0.2s;
+}
+
+/* Email Display (Step 2) */
+.email-display {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.875rem 1rem;
+    background-color: #ffffff;
+    border-radius: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+#emailDisplay {
+    color:#B0B0B0
+}
+
+.email-info {
+    flex: 1;
+}
+
+.email-label {
+    font-family: 'OpenSauce', sans-serif;
+    font-size: 0.75rem;
+    color: #6C6C6C;
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+.email-value {
+    font-family: 'OpenSauce', sans-serif;
+    font-size: 0.875rem;
+    color: #212121;
+    font-weight: 500;
+}
+
+.btn-edit-email {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.25rem;
+    color: #6C6C6C;
+    transition: color 0.2s;
+    display: flex;
+    align-items: center;
+}
+
+.btn-edit-email:hover {
+    color: #00AA5B;
+}
+
+.btn-edit-email svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* Password with toggle */
+.password-group {
+    position: relative;
+}
+
+.password-group .form-control {
+    padding-right: 2.5rem;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 0.65rem;
+    top: 0.6rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: opacity 0.2s;
+}
+
+.toggle-password:hover {
+    opacity: 0.7;
+}
+
+.eye-icon {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+/* Submit Button */
+.btn-register {
+    width: 100%;
+    padding: 0.875rem;
+    background-color: #00AA5B;
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    font-family: 'OpenSauce', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.04rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-register:hover {
+    background-color: #009750;
+}
+
+.btn-register:disabled {
+    background-color: #E5E7E9;
+    color: #B0B0B0;
+    cursor: not-allowed;
+}
+
+/* Auth Separator */
+.auth-separator {
+    display: flex;
+    text-align: center;
+    justify-content: center;
+    position: relative;
+    width: 100%;
+    margin: 1.2rem 0;
+}
+
+.auth-separator::before,
+.auth-separator::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: calc(50% - 3rem);
+    height: 1px;
+    background-color: #E5E7E9;
+}
+
+.auth-separator::before {
+    left: 0;
+}
+
+.auth-separator::after {
+    right: 0;
+}
+
+.auth-separator-text {
+    background-color: white;
+    padding: 0 1rem;
+    color: #6C6C6C;
+    font-size: 0.75rem;
+    font-family: 'OpenSauce', sans-serif;
+}
+
+/* Auth Options */
+.auth-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 100%;
+}
+
+.auth-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.8rem 0;
+    border: 1px solid #E5E7E9;
+    border-radius: 0.5rem;
+    background-color: white;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    font-family: 'OpenSauce', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #627588;
+}
+
+.auth-button:hover {
+    background-color: #F5F6F7;
+}
+
+.auth-button img {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+/* Modal */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 0.75rem;
+    padding: 23px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    animation: modalSlideIn 0.3s ease-out;
+}
+
+@keyframes modalSlideIn {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-title {
+    font-family: 'OpenSauce', sans-serif;
+    font-size: 1rem;
+    align-self: center;
+    text-align: center;
+    font-weight: 600;
+    color: #212121;
+    margin: 0 0 9px 0;
+}
+
+.modal-message {
+    font-family: 'OpenSauce', sans-serif;
+    text-align: center;
+    font-size: 0.72rem;
+    color: #6d7588;
+    margin: 0 0 1.1rem 0;
+    line-height: 1.5;
+}
+
+.modal-message strong {
+    color: #212121;
+    font-weight: 300;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+}
+
+.modal-btn {
+    padding: 0.625rem 1.5rem;
+    border: none;
+    border-radius: 0.5rem;
+    font-family: 'OpenSauce', sans-serif;
+    font-size: 0.73rem;
+    font-weight: 600;
+    letter-spacing: 0.02rem;
+    cursor: pointer;
+    width: 100%;
+    transition: all 0.2s;
+}
+
+.modal-btn-secondary {
+    background-color: #ffffff;
+    color: #00AA5B;
+}
+
+.modal-btn-secondary:hover {
+    background-color: #E5E7E9;
+}
+
+.modal-btn-primary {
+    background-color: #00AA5B;
+    color: white;
+}
+
+.modal-btn-primary:hover {
+    background-color: #00AA5B;
+}
+
+/* Footer */
+.register-footer {
+    text-align: center;
+    font-size: 0.75rem;
+    margin-top: 16px;
+    color: #6C6C6C;
+    font-family: 'OpenSauce', sans-serif;
+}
+
+.register-footer p {
+    margin: 0;
+}
+
+/* Back Button */
+.btn-back {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+    color: #6C6C6C;
+    font-family: 'OpenSauce', sans-serif;
+    font-size: 0.875rem;
+    display: flex;
+    align-items: center;
+    transition: color 0.2s;
+}
+
+.btn-back:hover {
+    color: #212121;
+}
+
+.btn-back svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Role Selection */
+.role-selection {
+    margin-bottom: 1.5rem;
+}
+
+.role-label {
+    display: block;
+    font-family: 'OpenSauce', sans-serif;
+    font-size: 0.875rem;
+    color: #212121;
+    margin-bottom: 0.75rem;
+    font-weight: 200;
+}
+
+.role-options {
+    display: flex;
+    gap: 1rem;
+}
+
+.role-option {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem;
+    border: 2px solid #E5E7E9;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'OpenSauce', sans-serif;
+    font-size: 0.875rem;
+    color: #6C6C6C;
+}
+
+.role-option:has(input:checked) {
+    border-color: #00AA5B;
+    background-color: #F0FDF4;
+    color: #00AA5B;
+    font-weight: 600;
+}
+
+.role-option input[type="radio"] {
+    display: none;
+}
+
+.role-option span {
+    font-size: 0.8rem;
+    letter-spacing: 0.02rem;
+}
+
+/* Two Column Form Layout */
+#formLayout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    width: 100%;
+}
+
+.form-column-left {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+}
+
+.form-column-right {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    border-left: 1px solid #E5E7E9;
+    padding-left: 1.5rem;
+}
+
+/* Store Fields Layout (Side by Side) */
+.form-columns {
+    display: flex;
+    gap: 1.5rem;
+    width: 100%;
+    margin-bottom: 0.8rem;
+}
+
+/* Responsive: Stack columns on mobile */
+@media (max-width: 768px) {
+    #formLayout {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .register-right {
+        width: 340px !important;
+        min-width: 340px !important;
+    }
+    
+    .register-right.expanded {
+        width: 340px !important;
+        min-width: 340px !important;
+    }
+    
+    .form-column-right {
+        border-left: none;
+        border-top: 1px solid #E5E7E9;
+        padding-left: 0;
+        padding-top: 1.5rem;
+        margin-top: 1rem;
+    }
+}
+
+textarea.form-control {
+    resize: vertical;
+    min-height: 60px;
+    padding-top: 0.875rem;
+    line-height: 1.4;
+    font-family: 'OpenSauce', sans-serif;
+}
+
+.footer-text {
+    width: 100%;
+    padding: 20px 0;
+    text-align: center;
+    font-size: 0.75rem;
+    color: #6C6C6C;
+    background: transparent;
+    margin-top: auto;
+}
+
+@media (min-height: 750px) {
+    .footer-text {
+        padding: 20px 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-text {
+        padding: 15px 0;
+        font-size: 0.7rem;
+    }
+}
+
+/* ===== PASSWORD VALIDATION STYLES ===== */
+.password-requirements {
+    margin-top: 0.75rem;
+    padding: 0.75rem;
+    background: #f8f9fa;
+    border: 1px solid #e5e7e9;
+    border-radius: 8px;
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.requirement-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #31353b;
+    margin: 0 0 0.5rem 0;
+    font-family: 'OpenSauce', sans-serif;
+}
+
+.requirement-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.requirement-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    color: #6d7588;
+    margin-bottom: 0.4rem;
+    font-family: 'OpenSauce', sans-serif;
+    transition: color 0.2s ease;
+}
+
+.requirement-item:last-child {
+    margin-bottom: 0;
+}
+
+.requirement-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #e74c3c;
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+}
+
+.requirement-item.valid {
+    color: #03ac0e;
+}
+
+.requirement-item.valid .requirement-icon {
+    background: #03ac0e;
+    content: '✓';
+}
+
+/* Password Match Error */
+.password-match-error {
+    margin-top: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    background: #fee;
+    border: 1px solid #ffcdd2;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    animation: slideDown 0.3s ease;
+}
+
+.password-match-error .error-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #e74c3c;
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.password-match-error span:last-child {
+    font-size: 0.75rem;
+    color: #e74c3c;
+    font-family: 'OpenSauce', sans-serif;
+    font-weight: 500;
+}
+
+/* Form Control Error State */
+.form-control.error {
+    border-color: #e74c3c;
+}
+
+.form-control.error:focus {
+    border-color: #e74c3c;
+    box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+}
+
+.form-control.success {
+    border-color: #03ac0e;
+}
+
+.form-control.success:focus {
+    border-color: #03ac0e;
+    box-shadow: 0 0 0 3px rgba(3, 172, 14, 0.1);
+}

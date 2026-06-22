@@ -1,0 +1,32 @@
+
+# Environment
+.env
+
+# Uploaded Files
+public/uploads/*
+!public/uploads/.htaccess
+!public/uploads/.gitkeep
+
+vendor/
+!vendor/quill/
+
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+.DS_Store
+Thumbs.db
+desktop.ini
+
+*.log
+error_log
+
+*.tmp
+*.temp
+*.cache
+
+node_modules/
+
+.docker/

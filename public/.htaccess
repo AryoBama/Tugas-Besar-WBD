@@ -1,0 +1,32 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Allow direct access to assets
+    RewriteCond %{REQUEST_URI} !^/assets/
+    
+    # Jika file atau direktori yang diminta tidak ada
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # Alihkan ke index.php
+    RewriteRule ^(.*)$ index.php [L,QSA]
+</IfModule>
+
+# Protect .htaccess file
+<Files .htaccess>
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Allow access to index.php and assets, deny others
+<FilesMatch "^(?!index\.php$|assets/).+\.(php|env)$">
+    Order Deny,Allow
+    Deny from all
+</FilesMatch>
+
+# Allow access to common asset types
+<FilesMatch "\.(css|js|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot)$">
+    Order Allow,Deny
+    Allow from all
+</FilesMatch>
